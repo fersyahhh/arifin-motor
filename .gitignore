@@ -16,6 +16,8 @@ dist-ssr
 
 *.md
 
+*.sql
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
