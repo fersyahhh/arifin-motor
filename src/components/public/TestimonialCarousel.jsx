@@ -46,17 +46,6 @@ function TestimonialCarousel() {
   const [direction, setDirection] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
-  // Auto-slide every 5 seconds
-  useEffect(() => {
-    if (isPaused) return;
-
-    const interval = setInterval(() => {
-      handleNext();
-    }, 5000);
-
-    return () => clearInterval(interval);
-  }, [currentIndex, isPaused]);
-
   const handlePrevious = () => {
     setDirection(-1);
     setCurrentIndex((prev) => (prev === 0 ? testimonials.length - 1 : prev - 1));
@@ -77,6 +66,17 @@ function TestimonialCarousel() {
     e.stopPropagation();
     callback();
   };
+
+  // Auto-slide every 5 seconds
+  useEffect(() => {
+    if (isPaused) return;
+
+    const interval = setInterval(() => {
+      handleNext();
+    }, 5000);
+
+    return () => clearInterval(interval);
+  }, [currentIndex, isPaused]);
 
   const slideVariants = {
     enter: (direction) => ({
@@ -132,7 +132,7 @@ function TestimonialCarousel() {
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
-          <div className="relative">
+          <div className="relative min-h-[400px] sm:min-h-[350px]">
             <AnimatePresence initial={false} custom={direction} mode="wait">
               <motion.div
                 key={currentIndex}
@@ -145,7 +145,7 @@ function TestimonialCarousel() {
                   x: { type: 'spring', stiffness: 300, damping: 30 },
                   opacity: { duration: 0.2 },
                 }}
-                className="w-full"
+                className="w-full absolute inset-0"
               >
                 {/* Testimonial Card */}
                 <div className="bg-white rounded-2xl shadow-xl hover:shadow-2xl transition-shadow duration-300 p-8 sm:p-10 relative select-text">
