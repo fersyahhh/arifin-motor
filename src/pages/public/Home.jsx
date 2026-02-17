@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabase';
 import { ArrowRight, ShieldCheck, CreditCard, Truck, Star, Bike, ChevronRight } from 'lucide-react';
 import MotorcycleInquiryModal from '../../components/public/MotorcycleInquiryModal';
+import TestimonialCarousel from '../../components/public/TestimonialCarousel';
 import { motion } from 'framer-motion';
 
 function formatPrice(price) {
@@ -309,6 +310,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Testimonials */}
+      <TestimonialCarousel />
 
       {/* CTA */}
       <section className="py-16 sm:py-20 bg-gradient-to-r from-blue-600 to-blue-700">
