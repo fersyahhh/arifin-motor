@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import { ChevronLeft, ChevronRight, Star, Quote } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
 
 const testimonials = [
   {
@@ -43,22 +42,28 @@ const testimonials = [
 
 function TestimonialCarousel() {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [direction, setDirection] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [isTransitioning, setIsTransitioning] = useState(false);
 
   const handlePrevious = () => {
-    setDirection(-1);
+    if (isTransitioning) return;
+    setIsTransitioning(true);
     setCurrentIndex((prev) => (prev === 0 ? testimonials.length - 1 : prev - 1));
+    setTimeout(() => setIsTransitioning(false), 300);
   };
 
   const handleNext = () => {
-    setDirection(1);
+    if (isTransitioning) return;
+    setIsTransitioning(true);
     setCurrentIndex((prev) => (prev === testimonials.length - 1 ? 0 : prev + 1));
+    setTimeout(() => setIsTransitioning(false), 300);
   };
 
   const handleDotClick = (index) => {
-    setDirection(index > currentIndex ? 1 : -1);
+    if (isTransitioning || index === currentIndex) return;
+    setIsTransitioning(true);
     setCurrentIndex(index);
+    setTimeout(() => setIsTransitioning(false), 300);
   };
 
   const handleButtonClick = (e, callback) => {
@@ -69,29 +74,16 @@ function TestimonialCarousel() {
 
   // Auto-slide every 5 seconds
   useEffect(() => {
-    if (isPaused) return;
+    if (isPaused || isTransitioning) return;
 
     const interval = setInterval(() => {
-      handleNext();
+      setIsTransitioning(true);
+      setCurrentIndex((prev) => (prev === testimonials.length - 1 ? 0 : prev + 1));
+      setTimeout(() => setIsTransitioning(false), 300);
     }, 5000);
 
     return () => clearInterval(interval);
-  }, [currentIndex, isPaused]);
-
-  const slideVariants = {
-    enter: (direction) => ({
-      x: direction > 0 ? 1000 : -1000,
-      opacity: 0,
-    }),
-    center: {
-      x: 0,
-      opacity: 1,
-    },
-    exit: (direction) => ({
-      x: direction < 0 ? 1000 : -1000,
-      opacity: 0,
-    }),
-  };
+  }, [currentIndex, isPaused, isTransitioning]);
 
   const renderStars = (rating) => {
     return [...Array(5)].map((_, index) => (
@@ -111,19 +103,14 @@ function TestimonialCarousel() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center mb-12">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
+          <div>
             <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-3">
               Apa Kata Pelanggan Kami?
             </h2>
             <p className="text-slate-600 max-w-2xl mx-auto">
               Kepuasan pelanggan adalah prioritas kami. Lihat testimoni dari pelanggan yang telah mempercayai ArifinMotor99.
             </p>
-          </motion.div>
+          </div>
         </div>
 
         {/* Testimonial Carousel */}
@@ -132,49 +119,38 @@ function TestimonialCarousel() {
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
-          <div className="relative min-h-[400px] sm:min-h-[350px]">
-            <AnimatePresence initial={false} custom={direction} mode="wait">
-              <motion.div
-                key={currentIndex}
-                custom={direction}
-                variants={slideVariants}
-                initial="enter"
-                animate="center"
-                exit="exit"
-                transition={{
-                  x: { type: 'spring', stiffness: 300, damping: 30 },
-                  opacity: { duration: 0.2 },
-                }}
-                className="w-full absolute inset-0"
-              >
-                {/* Testimonial Card */}
-                <div className="bg-white rounded-2xl shadow-xl hover:shadow-2xl transition-shadow duration-300 p-8 sm:p-10 relative select-text">
-                  {/* Quote Icon */}
-                  <div className="absolute top-6 right-6 text-blue-100 pointer-events-none">
-                    <Quote className="w-16 h-16 sm:w-20 sm:h-20" />
-                  </div>
-
-                  {/* Content */}
-                  <div className="relative z-10">
-                    {/* Name and Rating Section */}
-                    <div className="mb-6">
-                      <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mb-3">
-                        {testimonials[currentIndex].name}
-                      </h3>
-                      {/* Star Rating */}
-                      <div className="flex gap-1 pointer-events-none">
-                        {renderStars(testimonials[currentIndex].rating)}
-                      </div>
-                    </div>
-
-                    {/* Testimonial Message */}
-                    <blockquote className="text-slate-700 text-base sm:text-lg leading-relaxed italic">
-                      "{testimonials[currentIndex].message}"
-                    </blockquote>
-                  </div>
+          <div className="relative">
+            {/* Testimonial Card */}
+            <div 
+              key={currentIndex}
+              className={`transition-opacity duration-300 ${isTransitioning ? 'opacity-0' : 'opacity-100'}`}
+            >
+              <div className="bg-white rounded-2xl shadow-xl hover:shadow-2xl transition-shadow duration-300 p-8 sm:p-10 relative select-text">
+                {/* Quote Icon */}
+                <div className="absolute top-6 right-6 text-blue-100 pointer-events-none">
+                  <Quote className="w-16 h-16 sm:w-20 sm:h-20" />
                 </div>
-              </motion.div>
-            </AnimatePresence>
+
+                {/* Content */}
+                <div className="relative z-10">
+                  {/* Name and Rating Section */}
+                  <div className="mb-6">
+                    <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mb-3">
+                      {testimonials[currentIndex].name}
+                    </h3>
+                    {/* Star Rating */}
+                    <div className="flex gap-1 pointer-events-none">
+                      {renderStars(testimonials[currentIndex].rating)}
+                    </div>
+                  </div>
+
+                  {/* Testimonial Message */}
+                  <blockquote className="text-slate-700 text-base sm:text-lg leading-relaxed italic">
+                    "{testimonials[currentIndex].message}"
+                  </blockquote>
+                </div>
+              </div>
+            </div>
           </div>
 
           {/* Navigation Arrows */}
@@ -218,13 +194,7 @@ function TestimonialCarousel() {
         </div>
 
         {/* Trust Badges */}
-        <motion.div
-          className="mt-12 flex flex-wrap justify-center items-center gap-6 sm:gap-8"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.3, duration: 0.6 }}
-        >
+        <div className="mt-12 flex flex-wrap justify-center items-center gap-6 sm:gap-8">
           <div className="flex items-center gap-2 text-slate-600">
             <div className="bg-green-100 text-green-600 p-2 rounded-full">
               <Star className="w-5 h-5 fill-current" />
@@ -258,7 +228,7 @@ function TestimonialCarousel() {
               <p className="text-xs text-slate-500">Terpercaya</p>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
