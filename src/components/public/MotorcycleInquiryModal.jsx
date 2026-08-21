@@ -98,7 +98,7 @@ function MotorcycleInquiryModal({ motorcycle, onClose }) {
                 <h3 className="font-bold text-lg text-gray-900">
                   {motorcycle.brand} {motorcycle.model}
                 </h3>
-                <p className="text-sm text-gray-600">{motorcycle.year} • {motorcycle.motor_type}</p>
+                <p className="text-sm text-gray-600 mb-1">{motorcycle.year} • {motorcycle.motor_type}</p>
                 <p className="text-xl font-bold text-blue-600 mt-1">
                   {formatPrice(motorcycle.price)}
                 </p>
@@ -114,6 +114,15 @@ function MotorcycleInquiryModal({ motorcycle, onClose }) {
               </button>
             )}
           </div>
+
+          {motorcycle.description && (
+            <div>
+              <h3 className="font-semibold text-gray-900 text-lg mb-2">Description</h3>
+              <p className="text-sm text-gray-700 whitespace-pre-wrap leading-relaxed">
+                {motorcycle.description}
+              </p>
+            </div>
+          )}
 
           {/* User Information Form */}
           <div className="space-y-4">

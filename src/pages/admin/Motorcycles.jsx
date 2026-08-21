@@ -175,6 +175,11 @@ function Motorcycles() {
                 <p className="text-sm text-gray-600 mb-3">
                   {motorcycle.year} • {motorcycle.motor_type}
                 </p>
+                {motorcycle.description && (
+                  <p className="text-sm text-gray-700 mb-3 line-clamp-2">
+                    {motorcycle.description}
+                  </p>
+                )}
                 <div className="space-y-1 text-sm mb-4">
                   <div className="flex justify-between">
                     <span className="text-gray-600">Price:</span>

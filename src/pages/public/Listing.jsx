@@ -274,7 +274,12 @@ export default function Listing() {
                     <h3 className="text-base font-bold text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-1">
                       {moto.brand} {moto.model}
                     </h3>
-                    <p className="text-xs text-slate-500 mb-2">{moto.year}</p>
+                    <p className="text-xs text-slate-500 mb-1">{moto.year}</p>
+                    {moto.description && (
+                      <p className="text-sm text-slate-600 mb-2 line-clamp-2">
+                        {moto.description}
+                      </p>
+                    )}
                     <p className="text-lg font-bold text-blue-600 mt-1">
                       {formatPrice(moto.price)}
                     </p>

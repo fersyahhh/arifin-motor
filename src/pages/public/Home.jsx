@@ -276,6 +276,11 @@ export default function Home() {
                       {moto.brand} {moto.model}
                     </h3>
                     <p className="text-xs text-slate-500 mb-1">{moto.year}</p>
+                    {moto.description && (
+                      <p className="text-sm text-slate-600 mb-2 line-clamp-2">
+                        {moto.description}
+                      </p>
+                    )}
                     <p className="text-xl font-bold text-blue-600 mt-2">
                       {formatPrice(moto.price)}
                     </p>
