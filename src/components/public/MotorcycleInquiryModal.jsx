@@ -1,19 +1,18 @@
 import { useState } from 'react';
 import { X, MessageCircle, User, Phone, Images } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { AnimatePresence } from 'framer-motion';
 import ImageCarousel from './ImageCarousel';
 
 const salesContacts = [
-  { name: 'Alvin', phone: '+6285771545675' },
-  { name: 'Bimo', phone: '+6289523665863' },
-  { name: 'Kiki', phone: '+6285891437399' },
-  { name: 'Lutfi', phone: '+6289688660837' },
+  { name: 'Rifqi', phone: '+6289503896419' },
+  { name: 'Dupyani', phone: '+6282197370159' },
   { name: 'Riki', phone: '+6285810091460' },
-  { name: 'Rijik', phone: '+62895376902406' },
+  { name: 'Habib', phone: '+6289688660837' },
   { name: 'Cilek', phone: '+6281297903623' },
-  { name: 'Rifki', phone: '+6289503896419' },
-  { name: 'Shanum', phone: '+6281998404520' },
-];
+  { name: 'Dalva', phone: '+6283193619995' },
+  { name: 'Kiki', phone: '+6285891437399' },
+  { name: 'Elisa', phone: '+6285714201628' },
+  ];
 
 function MotorcycleInquiryModal({ motorcycle, onClose }) {
   const [userName, setUserName] = useState('');
