@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { X, MessageCircle, User, Phone, Images } from 'lucide-react';
-import { AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import ImageCarousel from './ImageCarousel';
 
 const salesContacts = [
